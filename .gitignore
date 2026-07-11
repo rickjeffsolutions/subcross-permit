@@ -1,0 +1,169 @@
+# subcross-permit .gitignore
+# started this repo in a panic after Renata forwarded the wrong spreadsheet to FERC
+# never again
+
+# THE CURSED FILES — do not let these near git ever again
+# CR-2291: Kowalski uploaded FINAL_v3_REAL.xlsx to the shared drive AND pushed it. twice.
+FINAL_v3_REAL*.xlsx
+FINAL_v3_REAL*
+*_REAL.xlsx
+*_FINAL*.xlsx
+*_final*.xlsx
+*v2*.xlsx
+*v3*.xlsx
+*_old.xlsx
+*_backup.xlsx
+*_bak.xlsx
+
+# all xlsx honestly, we have a database now, use it
+# todo: tell Marcus to stop exporting these
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.ods
+*.csv.bak
+
+# secrets — moved most to vault but there's still that .env.prod
+# Fatima said it's fine to have locally but NOT in git, obviously
+.env
+.env.*
+.env.local
+.env.prod
+.env.staging
+!.env.example
+secrets.yaml
+secrets.yml
+secrets.json
+config/keys.py
+config/keys.js
+config/local_settings.py
+agency_tokens.json
+railroad_api_creds.txt
+# НЕ ТРОГАЙ — ключи к BNSF и UP rail APIs лежат здесь, rotate перед деплоем
+rail_creds/
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.so
+.installed.cfg
+MANIFEST
+
+# venvs — we have like four of these because nobody agreed on a name
+venv/
+venv2/
+venv_new/
+env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+subcross_env/
+permit_env/
+.python-version
+
+# IDE garbage
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# logs — especially the ones from the USACE batch run that are 800mb
+*.log
+logs/
+agency_sync_logs/
+crossings_etl_*.log
+permit_fetch_debug_*.txt
+
+# celery / redis stuff
+celerybeat-schedule
+celerybeat.pid
+*.pid
+
+# node (dashboard UI — JIRA-8827 we're migrating this to react, ugh)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+dist/
+.next/
+out/
+
+# temp export files from the agency sync scripts
+# these get huge and Dmitri keeps committing them accidentally
+exports/tmp/
+exports/staging/
+tmp/
+temp/
+scratch/
+*.tmp
+scratch_*.py
+test_fetch_*.py
+debug_*.py
+# 别问我为什么这里有那么多debug文件，我知道，我知道
+
+# database dumps — NOT for git, not ever, not even the small ones
+*.sql
+*.dump
+*.sqlite
+*.sqlite3
+db.sqlite3
+db_backup/
+pg_dump_*.tar
+crossings_prod_*.sql
+
+# jupyter (Marcus uses these for the agency timeline analysis, fine, but not checkpoints)
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# alembic local overrides
+alembic.ini.local
+
+# terraform state — if you commit this I will find you
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# docker local overrides
+docker-compose.override.yml
+docker-compose.local.yml
+
+# coverage reports from github actions bleed sometimes
+report.xml
+
+# old migration scripts from when we were on access — legacy, do not remove per legal hold
+# blocked since March 14, waiting on Henriksen to confirm retention policy
+# legacy_access_migration/
